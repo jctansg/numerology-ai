@@ -246,8 +246,7 @@ try {
       <div class="recText md" id="readingText"><span class="placeholder" data-i18n="rec.placeholder">Choose “Read my numbers” and the guide will interpret your chart for this category.</span></div>
       <div class="recActions">
         <button class="btn primary" id="readBtn" type="button" data-i18n="rec.read">Read my numbers</button>
-        <button class="btn ghost" id="chatBtn" type="button" data-i18n="rec.chat">Ask the guide →</button>
-        <button class="btn ghost" id="editBtn" type="button" data-i18n="rec.edit">Edit details</button>
+        <button class="btn ghost" id="chatBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span data-i18n="rec.chat">Ask Numerology AI</span></button>
       </div>
     </div>
   </section>
@@ -265,6 +264,7 @@ try {
       <button id="retryBtn" type="button" data-i18n="chat.retry">Try again</button>
     </div>
     <div class="composerWrap">
+      <div class="suggChips" id="suggChips" hidden></div>
       <form class="composer" id="composerForm">
         <textarea id="chatInput" rows="1" maxlength="2000" data-i18n-attr="placeholder:chat.placeholder;aria-label:chat.inputAria" placeholder="Ask about your numbers, timing, or a specific area…" aria-label="Message the guide"></textarea>
         <button class="sendBtn stop" id="stopBtn" type="button" data-i18n-attr="aria-label:chat.stopAria;title:chat.stopTitle" aria-label="Stop reply" title="Stop" hidden>
@@ -298,11 +298,6 @@ try {
         <p data-i18n="settings.sub">Any OpenAI-compatible chat completions API: OpenAI, OpenRouter, Groq, LM Studio, Ollama, vLLM…</p>
       </div>
       <button class="closeBtn" type="button" data-close-settings data-i18n-attr="aria-label:settings.closeAria" aria-label="Close settings">✕</button>
-    </div>
-    <div class="field" style="margin-top:0">
-      <label for="cfgName"><span data-i18n="settings.guideName">Guide name</span> <span data-i18n="settings.guideNote">shown in chat</span></label>
-      <input class="input" id="cfgName" type="text" autocomplete="off" spellcheck="false" maxlength="24" data-i18n-attr="placeholder:settings.guidePh" placeholder="Vela">
-      <p class="hintLine" data-i18n="settings.guideHint">Your guide answers as this name — never as an AI model, model id or company.</p>
     </div>
     <div class="field">
       <label for="cfgUrl"><span data-i18n="settings.url">Base URL</span> <span data-i18n="settings.urlNote">https://…</span></label>

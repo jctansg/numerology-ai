@@ -26,8 +26,8 @@ applyStaticI18n();
  * Data
  * ------------------------------------------------------------------ */
 const LS_KEY = 'numerology-ai';
-const DEFAULT_GUIDE = 'Vela';
-const DEFAULT_CFG = { baseUrl:'', apiKey:'', model:'', temperature:0.6, guideName:DEFAULT_GUIDE };
+const GUIDE_NAME = 'Numerology AI';
+const DEFAULT_CFG = { baseUrl:'', apiKey:'', model:'', temperature:0.6 };
 
 // Reading categories. `glyph` is a decorative Pythagorean digit (kept
 // identical across languages); `focus` is prompt scaffolding for the AI
@@ -309,9 +309,16 @@ async function chat(messages, opts){
 /* ------------------------------------------------------------------ *
  * Prompt
  * ------------------------------------------------------------------ */
-function guideName(){
-  const n = String((S.cfg && S.cfg.guideName) || '').trim();
-  return n || DEFAULT_GUIDE;
+function guideName(){ return GUIDE_NAME; }
+// Non-Latin names have no Pythagorean letter mapping, so the model is asked
+// for the common Latin spelling and the chart is computed on that instead.
+async function transliterateName(name){
+  const out = await chat([
+    { role:'system', content:'Transliterate the given person\'s name into Latin letters using the most common international spelling. Reply with ONLY the transliterated name — no explanation, quotes or punctuation.' },
+    { role:'user', content:String(name) }
+  ], { stream:false, maxTokens:60, temperature:0.2 });
+  const clean = out.replace(/[^\p{L}\s.'-]/gu,'').trim();
+  return nameLetters(clean).length >= 2 ? clean : null;
 }
 function chartLines(c, indent){
   if(!c) return [];
@@ -329,12 +336,12 @@ function readingBrief(){
   const id = CATEGORIES[r.category] ? r.category : 'relationships';
   let lines = [];
   lines.push('READING CATEGORY: ' + catLabel(id));
-  lines.push('NAME: ' + r.name);
+  lines.push('NAME: ' + (r.nameLatin || r.name));
   lines.push('DATE OF BIRTH: ' + fmtISO(r.dob));
   lines.push('CHART:');
   lines = lines.concat(chartLines(r.me));
   if(r.partnerName){
-    lines.push('PARTNER: ' + r.partnerName);
+    lines.push('PARTNER: ' + (r.partnerNameLatin || r.partnerName));
     lines.push('PARTNER DATE OF BIRTH: ' + fmtISO(r.partnerDob));
     lines.push('PARTNER CHART:');
     lines = lines.concat(chartLines(r.them));
@@ -437,9 +444,13 @@ function renderCategories(){
 function applyCategoryHints(){
   const rel = S.category === 'relationships';
   const box = $('#partnerBox');
-  if(box) box.classList.toggle('hot', rel);
+  if(box){
+    box.classList.toggle('hot', rel);
+    box.classList.toggle('is-disabled', !rel);
+    box.querySelectorAll('input').forEach(function(i){ i.disabled = !rel; });
+  }
   const hint = $('#partnerHint');
-  if(hint) hint.textContent = rel ? t('partner.rec') : t('partner.opt');
+  if(hint) hint.textContent = rel ? t('partner.rec') : t('partner.off');
 }
 function renderStrip(){
   const grid = $('#stripGrid');
@@ -480,14 +491,18 @@ function formError(msg){
   el.classList.add('err');
 }
 function buildReading(draft){
-  const me = chartFor(draft.name, draft.dob);
+  // Pythagorean letters come from the Latin spelling when the name was
+  // transliterated; display/prompt keep whichever form reads best.
+  const me = chartFor(draft.nameLatin || draft.name, draft.dob);
   const hasPartner = !!draft.partnerName;
-  const them = hasPartner ? chartFor(draft.partnerName, draft.partnerDob) : null;
+  const them = hasPartner ? chartFor(draft.partnerNameLatin || draft.partnerName, draft.partnerDob) : null;
   S.reading = {
     category: S.category,
     name: draft.name,
+    nameLatin: draft.nameLatin || '',
     dob: draft.dob,
     partnerName: hasPartner ? draft.partnerName : '',
+    partnerNameLatin: hasPartner ? (draft.partnerNameLatin || '') : '',
     partnerDob: hasPartner ? draft.partnerDob : '',
     me: me,
     them: them,
@@ -523,13 +538,17 @@ function renderResult(){
   if(r.partnerName) metaBits.push(t('read.partnerBorn',{date:fmtISO(r.partnerDob)}));
   $('#readMeta').textContent = metaBits.filter(Boolean).join(' · ');
 
-  $('#myChart').innerHTML = CHART_KEYS.map(function(k){ return numCard(k, r.me); }).join('');
+  // Skip cards with no value — e.g. non-Latin names yield no Pythagorean
+  // letter numbers, so those slots would only show the empty state.
+  $('#myChart').innerHTML = CHART_KEYS.filter(function(k){ return r.me && r.me[k]; })
+    .map(function(k){ return numCard(k, r.me); }).join('');
 
   const psec = $('#partnerSection');
   if(r.partnerName && r.them){
     psec.hidden = false;
     $('#partnerTitle').textContent = t('partner.chartOf',{name:r.partnerName.split(' ')[0]});
-    $('#theirChart').innerHTML = CHART_KEYS.map(function(k){ return numCard(k, r.them); }).join('');
+    $('#theirChart').innerHTML = CHART_KEYS.filter(function(k){ return r.them && r.them[k]; })
+      .map(function(k){ return numCard(k, r.them); }).join('');
     const combo = $('#comboCard');
     if(r.combo != null){
       const cm = meaning(r.combo);
@@ -549,7 +568,7 @@ function renderResult(){
   box.innerHTML = S.readingText ? renderMd(S.readingText) : placeholder;
   const btn = $('#readBtn');
   btn.disabled = false;
-  btn.textContent = S.readingText ? t('rec.readAgain') : t('rec.read');
+  btn.textContent = S.readingText ? t('rec.another') : t('rec.read');
 }
 
 async function getReading(){
@@ -562,7 +581,7 @@ async function getReading(){
   box.innerHTML = '<span class="thinking"><span>' + esc(t('thinking.reading')) + '</span><i></i><i></i><i></i></span>';
   const id = CATEGORIES[S.reading.category] ? S.reading.category : 'relationships';
   const messages = [
-    { role:'system', content: systemPrompt() + '\n\nTASK: Write a complete numerology reading for the chart below, in four short sections with bold leads: **The short version**, **Your numbers**, **' + catLabel(id) + ' in focus**, **What to do next**. End with one grounded, encouraging line. Under 450 words.' },
+    { role:'system', content: systemPrompt() + '\n\nTASK: Write a complete numerology reading for the chart below, in four short sections, each introduced by a bold lead written in the reply language: a short summary of the chart, the numbers explained, "' + catLabel(id) + '" in focus, and what to do next. End with one grounded, encouraging line. Under 450 words.' },
     { role:'user', content: readingBrief() + '\n\nWrite the reading now.' }
   ];
   try {
@@ -581,7 +600,7 @@ async function getReading(){
     save();
   } finally {
     btn.disabled = false;
-    btn.textContent = t('rec.readAgain');
+    btn.textContent = t('rec.another');
   }
 }
 
@@ -626,6 +645,8 @@ function renderThread(){
   }).join('');
   thread.innerHTML = html;
   thread.scrollTop = thread.scrollHeight;
+  const chips = $('#suggChips');
+  if(chips) chips.hidden = S.messages.length > 0;
 }
 // Throttle streaming re-renders — full innerHTML rebuild per token is too
 // expensive on long threads.
@@ -683,7 +704,6 @@ function applyTheme(){
 }
 function updateResolved(){ const raw = $('#cfgUrl').value.trim(); $('#cfgResolved').textContent = raw ? resolveEndpoint(raw) : '—'; }
 function openSettings(){
-  $('#cfgName').value = S.cfg.guideName || DEFAULT_GUIDE;
   $('#cfgUrl').value = S.cfg.baseUrl || '';
   $('#cfgKey').value = S.cfg.apiKey || '';
   $('#cfgKey').type = 'password';
@@ -705,9 +725,7 @@ function readSettingsForm(){
     baseUrl: url.replace(/\/+$/,''),
     apiKey: $('#cfgKey').value.trim(),
     model: $('#cfgModel').value.trim(),
-    temperature: Number($('#cfgTemp').value),
-    // guideName is capped at 24 chars since it is interpolated into prompts.
-    guideName: ($('#cfgName').value.trim() || DEFAULT_GUIDE).slice(0,24)
+    temperature: Number($('#cfgTemp').value)
   };
 }
 function setTest(msg, kind){ const el = $('#testResult'); el.textContent = msg; el.className = 'testResult' + (kind ? ' ' + kind : ''); }
@@ -761,25 +779,47 @@ function toast(msg){
 function wire(){
   $('#brandHome').addEventListener('click', function(){ showView('setup'); renderResume(); fillForm(); });
 
-  $('#detailsForm').addEventListener('submit', function(e){
+  $('#detailsForm').addEventListener('submit', async function(e){
     e.preventDefault();
     const d = readDraft();
-    const letters = nameLetters(d.name);
-    if(letters.length < 2){ formError(t('form.nameErr')); $('#fullName').focus(); return; }
+    // Partner fields only apply to relationship readings — the section is
+    // disabled for other categories, so stale values are ignored here.
+    if(S.category !== 'relationships'){ d.partnerName = ''; d.partnerDob = ''; }
+    // Names in any script count for validation. Non-Latin names are
+    // transliterated via the AI below so the Pythagorean chart still works.
+    const letters = (d.name.match(/\p{L}/gu) || []).length;
+    if(letters < 2){ formError(t('form.nameErr')); $('#fullName').focus(); return; }
     if(!parseISO(d.dob)){ formError(t('form.dobErr')); $('#dob').focus(); return; }
     if(new Date(d.dob + 'T00:00:00') > new Date()){ formError(t('form.futureErr')); $('#dob').focus(); return; }
     const anyPartner = !!(d.partnerName || d.partnerDob);
     if(anyPartner){
-      if(nameLetters(d.partnerName).length < 2){ formError(t('form.partnerNameErr')); $('#partnerName').focus(); return; }
+      if((d.partnerName.match(/\p{L}/gu) || []).length < 2){ formError(t('form.partnerNameErr')); $('#partnerName').focus(); return; }
       if(!parseISO(d.partnerDob)){ formError(t('form.partnerDobErr')); $('#partnerDob').focus(); return; }
       if(new Date(d.partnerDob + 'T00:00:00') > new Date()){ formError(t('form.partnerFutureErr')); $('#partnerDob').focus(); return; }
     }
     formError('');
-    buildReading(d);
-    save();
-    showView('result');
-    renderResult();
-    renderResume();
+    const beginBtn = $('#beginBtn');
+    beginBtn.disabled = true;
+    try {
+      const needsTr = nameLetters(d.name).length < 2;
+      const needsTrP = !!d.partnerName && nameLetters(d.partnerName).length < 2;
+      // Transliteration is kept separate (nameLatin) so the reading still
+      // displays the name the user actually typed.
+      if((needsTr || needsTrP) && S.cfg.baseUrl && S.cfg.model){
+        if(needsTr){ try{ const tr = await transliterateName(d.name); if(tr) d.nameLatin = tr; }catch(err){} }
+        if(needsTrP){ try{ const tr = await transliterateName(d.partnerName); if(tr) d.partnerNameLatin = tr; }catch(err){} }
+      }
+      buildReading(d);
+      save();
+      showView('result');
+      renderResult();
+      renderResume();
+      // The transliteration path already paid an AI round-trip — run the
+      // reading immediately rather than asking the user to click again.
+      if(((needsTr && d.nameLatin) || (needsTrP && d.partnerNameLatin))) getReading();
+    } finally {
+      beginBtn.disabled = false;
+    }
   });
 
   $('#resumeBtn').addEventListener('click', function(){
@@ -788,9 +828,14 @@ function wire(){
     renderResult();
   });
 
-  $('#readBtn').addEventListener('click', getReading);
+  // Once a reading exists the primary button becomes "Do another reading"
+  // and returns to the details form; before that it generates the reading.
+  $('#readBtn').addEventListener('click', function(){
+    if(S.readingText){ goToSetup(); return; }
+    getReading();
+  });
   $('#chatBtn').addEventListener('click', function(){ showView('chat'); renderThread(); });
-  $('#editBtn').addEventListener('click', function(){
+  function goToSetup(){
     S.draft = { name:S.reading ? S.reading.name : '', dob:S.reading ? S.reading.dob : '', partnerName:S.reading ? S.reading.partnerName : '', partnerDob:S.reading ? S.reading.partnerDob : '' };
     if(S.reading) S.category = S.reading.category;
     renderCategories();
@@ -798,7 +843,7 @@ function wire(){
     fillForm();
     showView('setup');
     renderResume();
-  });
+  }
 
   // chat
   $('#homeBtn').addEventListener('click', function(){ showView('result'); renderResult(); });
@@ -826,6 +871,17 @@ function wire(){
     ta.style.height = Math.min(ta.scrollHeight,138) + 'px';
     updateSend();
   });
+  // Starter suggestions sit above the composer until the first message.
+  const suggWrap = $('#suggChips');
+  if(suggWrap){
+    suggWrap.innerHTML = [1,2,3,4].map(function(i){
+      return '<button type="button" class="suggChip" data-sugg="' + i + '">' + esc(t('chat.sugg' + i)) + '</button>';
+    }).join('');
+    suggWrap.addEventListener('click', function(e){
+      const chip = e.target.closest('.suggChip');
+      if(chip && !S.busy) sendMessage(t('chat.sugg' + chip.dataset.sugg));
+    });
+  }
   $('#chatInput').addEventListener('keydown', function(e){
     if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); $('#composerForm').requestSubmit(); }
   });
