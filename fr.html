@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+/* Apply the saved theme before first paint to avoid a flash. */
+try {
+  var saved = JSON.parse(localStorage.getItem('numerology-ai') || 'null');
+  if (saved && saved.theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+} catch (e) {}
+</script>
+<title>Numerology AI — lectures de chemin de vie, d’expression et de compatibilité</title>
+<meta name="description" content="Choisissez une lecture — relations, carrière, vocation — saisissez votre nom complet et votre date de naissance, et obtenez une lecture de numérologie par IA avec un chat pour creuser.">
+<meta name="keywords" content="numerology, life path number, expression number, Pythagorean numerology, AI numerology reading, compatibility, birth date reading, bring your own AI">
+<meta name="author" content="AIKit">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" id="themeColor" content="#f7f4ec">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://jctansg.github.io/numerology-ai/fr.html">
+<link rel="alternate" hreflang="en" href="https://jctansg.github.io/numerology-ai/">
+<link rel="alternate" hreflang="zh" href="https://jctansg.github.io/numerology-ai/zh.html">
+<link rel="alternate" hreflang="hi" href="https://jctansg.github.io/numerology-ai/hi.html">
+<link rel="alternate" hreflang="es" href="https://jctansg.github.io/numerology-ai/es.html">
+<link rel="alternate" hreflang="fr" href="https://jctansg.github.io/numerology-ai/fr.html">
+<link rel="alternate" hreflang="id" href="https://jctansg.github.io/numerology-ai/id.html">
+<link rel="alternate" hreflang="pt" href="https://jctansg.github.io/numerology-ai/pt.html">
+<link rel="alternate" hreflang="ru" href="https://jctansg.github.io/numerology-ai/ru.html">
+<link rel="alternate" hreflang="ar" href="https://jctansg.github.io/numerology-ai/ar.html">
+<link rel="alternate" hreflang="ja" href="https://jctansg.github.io/numerology-ai/ja.html">
+<link rel="alternate" hreflang="ko" href="https://jctansg.github.io/numerology-ai/ko.html">
+<link rel="alternate" hreflang="vn" href="https://jctansg.github.io/numerology-ai/vn.html">
+<link rel="alternate" hreflang="x-default" href="https://jctansg.github.io/numerology-ai/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jctansg.github.io/numerology-ai/fr.html">
+<meta property="og:title" content="Numerology AI — lectures de chemin de vie, d’expression et de compatibilité">
+<meta property="og:description" content="Choisissez une lecture — relations, carrière, vocation — saisissez votre nom complet et votre date de naissance, et obtenez une lecture de numérologie par IA avec un chat pour creuser.">
+<meta property="og:site_name" content="AIKit">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="ar_SA">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:image" content="https://jctansg.github.io/numerology-ai/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Numerology AI — Pythagorean life path, expression and compatibility readings powered by your own AI endpoint">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Numerology AI — lectures de chemin de vie, d’expression et de compatibilité">
+<meta name="twitter:description" content="Choisissez une lecture — relations, carrière, vocation — saisissez votre nom complet et votre date de naissance, et obtenez une lecture de numérologie par IA avec un chat pour creuser.">
+<meta name="twitter:image" content="https://jctansg.github.io/numerology-ai/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "url": "https://jctansg.github.io/numerology-ai/fr.html",
+  "inLanguage": "fr",
+  "name": "Numerology AI",
+  "description": "Choisissez une lecture — relations, carrière, vocation — saisissez votre nom complet et votre date de naissance, et obtenez une lecture de numérologie par IA avec un chat pour creuser.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Pythagorean numerology chart calculated on-device from name and birth date",
+    "Category readings: relationships, career, life purpose, money, family, wellbeing",
+    "AI-written reading plus follow-up chat with a numerology guide",
+    "Bring your own OpenAI-compatible AI endpoint",
+    "Private by default — everything stays in your browser"
+  ]
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%0A%20%20%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2211%22%20fill%3D%22%234a3f8f%22%2F%3E%0A%20%20%3C%21--%203x3%20numerology%20chart%3A%20digits%201-9%2C%20centre%205%20highlighted%20--%3E%0A%20%20%3Cg%20font-family%3D%22Georgia%2C%20%27Times%20New%20Roman%27%2C%20serif%22%20font-size%3D%227.6%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3E%0A%20%20%20%20%3Ctext%20x%3D%2210.5%22%20y%3D%2215%22%20fill%3D%22%23f4f0ff%22%3E1%3C%2Ftext%3E%0A%20%20%20%20%3Ctext%20x%3D%2220%22%20%20%20y%3D%2215%22%20fill%3D%22%23f4f0ff%22%3E2%3C%2Ftext%3E%0A%20%20%20%20%3Ctext%20x%3D%2229.5%22%20y%3D%2215%22%20fill%3D%22%23f4f0ff%22%3E3%3C%2Ftext%3E%0A%20%20%20%20%3Ctext%20x%3D%2210.5%22%20y%3D%2221.5%22%20fill%3D%22%23f4f0ff%22%3E4%3C%2Ftext%3E%0A%20%20%20%20%3Ctext%20x%3D%2220%22%20%20%20y%3D%2221.5%22%20fill%3D%22%23ffd98a%22%20stroke%3D%22%23e0b062%22%20stroke-width%3D%22.4%22%3E5%3C%2Ftext%3E%0A%20%20%20%20%3Ctext%20x%3D%2229.5%22%20y%3D%2221.5%22%20fill%3D%22%23f4f0ff%22%3E6%3C%2Ftext%3E%0A%20%20%20%20%3Ctext%20x%3D%2210.5%22%20y%3D%2228%22%20fill%3D%22%23f4f0ff%22%3E7%3C%2Ftext%3E%0A%20%20%20%20%3Ctext%20x%3D%2220%22%20%20%20y%3D%2228%22%20fill%3D%22%23f4f0ff%22%3E8%3C%2Ftext%3E%0A%20%20%20%20%3Ctext%20x%3D%2229.5%22%20y%3D%2228%22%20fill%3D%22%23f4f0ff%22%3E9%3C%2Ftext%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="bar">
+    <button class="brand" id="brandHome" type="button" title="Numerology AI home" data-i18n-attr="title:brand.home">
+      <span class="sigil" aria-hidden="true"><img class="sigilImg" src="icon.svg" alt="" width="44" height="44"></span>
+      <span>
+        <span class="brandName">Numerology AI</span>
+      </span>
+    </button>
+    <nav class="stage" aria-label="Progress" data-i18n-attr="aria-label:stage.progress">
+      <ol class="stageList">
+        <li data-stage="setup" data-i18n="stage.setup">Your details</li>
+        <li data-stage="result" data-i18n="stage.result">Reading</li>
+        <li data-stage="chat" data-i18n="stage.chat">Guide</li>
+      </ol>
+    </nav>
+    <div class="barRight">
+      <button class="statusPill" id="statusPill" type="button" title="Open AI settings" data-i18n-attr="title:status.pillTitle">
+        <i></i><span id="statusText">No endpoint</span>
+      </button>
+      <button class="btn primary tiny connectBtn" id="connectBtn" type="button" hidden>
+        <svg class="connectIco" viewBox="5 1 14 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+        <span class="connectTxt" data-i18n="connect.btn">Connect your AI</span><span class="connectShort">AI</span>
+      </button>
+      <div class="lang-select" id="langSelect">
+        <button class="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+          <span class="lang-full">Français</span><span class="lang-code">FR</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <ul class="lang-menu" role="listbox" hidden>
+          <li role="option" data-value="index.html" data-full="English" data-code="EN" aria-selected="false">English</li>
+          <li role="option" data-value="zh.html" data-full="中文" data-code="ZH" aria-selected="false">中文</li>
+          <li role="option" data-value="hi.html" data-full="हिन्दी" data-code="HI" aria-selected="false">हिन्दी</li>
+          <li role="option" data-value="es.html" data-full="Español" data-code="ES" aria-selected="false">Español</li>
+          <li role="option" data-value="fr.html" data-full="Français" data-code="FR" aria-selected="true">Français</li>
+          <li role="option" data-value="id.html" data-full="Bahasa Indonesia" data-code="ID" aria-selected="false">Bahasa Indonesia</li>
+          <li role="option" data-value="pt.html" data-full="Português" data-code="PT" aria-selected="false">Português</li>
+          <li role="option" data-value="ru.html" data-full="Русский" data-code="RU" aria-selected="false">Русский</li>
+          <li role="option" data-value="ar.html" data-full="العربية" data-code="AR" aria-selected="false">العربية</li>
+          <li role="option" data-value="ja.html" data-full="日本語" data-code="JA" aria-selected="false">日本語</li>
+          <li role="option" data-value="ko.html" data-full="한국어" data-code="KO" aria-selected="false">한국어</li>
+          <li role="option" data-value="vn.html" data-full="Tiếng Việt" data-code="VN" aria-selected="false">Tiếng Việt</li>
+        </ul>
+      </div>
+      <button class="shareBtn" id="shareBtn" type="button" data-i18n-attr="aria-label:nav.share;title:nav.share" aria-label="Share" title="Share">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span class="shareTxt" data-i18n="nav.share">Share</span>
+      </button>
+      <button class="iconBtn" id="themeBtn" type="button" aria-label="Switch to dark theme" title="Switch to dark theme" data-i18n-attr="aria-label:theme.toDark;title:theme.toDark">
+        <svg class="iconSun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4L7 7M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+        <svg class="iconMoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 019.5 4a8.3 8.3 0 1010.5 10.5z"/></svg>
+      </button>
+      <button class="iconBtn" id="settingsBtn" type="button" aria-label="AI settings" title="AI settings" data-i18n-attr="aria-label:settings.aria;title:settings.aria">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8M17 7h3M4 17h3M12 17h8"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- SETUP -->
+  <section id="setupView" class="wrap">
+    <div class="setup">
+      <div class="hero">
+        <p class="eyebrow" data-i18n="hero.eyebrow">Numbers · Name · Birth date</p>
+        <h1 data-i18n-html="hero.h1">Read the numbers you <em>were born with.</em></h1>
+        <p class="lede" data-i18n="hero.lede">Pick the part of life you want read, enter your full name and date of birth, and the guide will interpret your Pythagorean chart — your life path, expression, soul urge and personal year.</p>
+        <ol class="steps">
+          <li><span>01</span><span data-i18n-html="step1"><b>Choose a reading</b> — relationships, career, purpose and more.</span></li>
+          <li><span>02</span><span data-i18n-html="step2"><b>Enter names and dates</b> — a partner is optional, except for relationship readings.</span></li>
+          <li><span>03</span><span data-i18n-html="step3"><b>Get your reading</b>, then ask the guide anything else.</span></li>
+        </ol>
+        <p class="signature" data-i18n-html="signature">Bring your own AI · <b>Your details stay on this device</b></p>
+      </div>
+
+      <form class="panel" id="detailsForm" novalidate>
+        <div class="resume" id="resumeCard" hidden>
+          <div>
+            <b data-i18n="resume.title">Previous reading saved</b>
+            <span id="resumeMeta">—</span>
+          </div>
+          <button class="btn ghost tiny" id="resumeBtn" type="button" data-i18n="resume.view">View reading</button>
+        </div>
+
+        <div class="panelHead">
+          <span class="stepLabel" data-i18n-html="panel.stepCat"><b>01</b>Choose a reading</span>
+          <span class="stepLabel"><i data-i18n="panel.stepCatNote">One category</i></span>
+        </div>
+        <div class="catGrid" id="catGrid" role="group" data-i18n-attr="aria-label:catGrid.aria" aria-label="Reading category"></div>
+
+        <div class="panelDivider"><span>02</span><span data-i18n="panel.details">Your details</span></div>
+
+        <div class="field">
+          <label for="fullName"><span data-i18n="field.name">Full name</span> <span data-i18n="field.nameNote">as you were given it</span></label>
+          <input class="input" id="fullName" type="text" autocomplete="name" spellcheck="false" maxlength="80" data-i18n-attr="placeholder:field.namePh" placeholder="Ada Lovelace">
+        </div>
+        <div class="field">
+          <label for="dob"><span data-i18n="field.dob">Date of birth</span> <span data-i18n="field.dobNote">day, month, year</span></label>
+          <input class="input" id="dob" type="date">
+        </div>
+
+        <div class="partnerBox" id="partnerBox">
+          <div class="partnerHead"><b data-i18n="partner.title">Partner</b><span id="partnerHint">Optional</span></div>
+          <div class="field">
+            <label for="partnerName"><span data-i18n="partner.name">Partner’s full name</span> <span data-i18n="partner.nameNote">optional</span></label>
+            <input class="input" id="partnerName" type="text" autocomplete="off" spellcheck="false" maxlength="80" data-i18n-attr="placeholder:partner.namePh" placeholder="Charles Babbage">
+          </div>
+          <div class="field">
+            <label for="partnerDob"><span data-i18n="partner.dob">Partner’s date of birth</span> <span data-i18n="partner.dobNote">optional</span></label>
+            <input class="input" id="partnerDob" type="date">
+          </div>
+        </div>
+
+        <div class="beginRow">
+          <button class="btn primary" type="submit" id="beginBtn" data-i18n="begin.btn">Reveal my numbers →</button>
+          <button class="btn ghost" type="button" id="setupSettings" data-i18n="setup.settings">AI settings</button>
+        </div>
+        <p class="fine" id="formMsg" role="status"></p>
+        <p class="fine" data-i18n="fine.endpoint">Works with any OpenAI-compatible endpoint. Your API key is stored in this browser only.</p>
+      </form>
+    </div>
+
+    <div class="chartStrip" aria-labelledby="stripTitle">
+      <p class="stripHead"><b id="stripTitle" data-i18n="strip.title">The six numbers in your chart</b><span data-i18n="strip.sub">Calculated locally from your name and birth date — the guide interprets them.</span></p>
+      <div class="stripGrid" id="stripGrid"></div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="resultView" class="resultWrap" hidden data-i18n-attr="aria-label:result.aria" aria-label="Your numerology reading">
+    <div class="readHero">
+      <div class="catBadge"><i id="readGlyph">2</i><span id="readCategory">Relationships</span></div>
+      <h2 class="readTitle" id="readTitle">—</h2>
+      <p class="readMeta" id="readMeta">—</p>
+    </div>
+
+    <div class="chartHead"><b data-i18n="chart.yours">Your chart</b><span data-i18n="chart.system">Pythagorean numerology</span></div>
+    <div class="numGrid" id="myChart"></div>
+
+    <div id="partnerSection" hidden>
+      <div class="chartHead"><b id="partnerTitle">Partner’s chart</b><span data-i18n="chart.how">How the two charts meet</span></div>
+      <div class="numGrid" id="theirChart"></div>
+      <div class="comboCard" id="comboCard" hidden>
+        <span class="n" id="comboNum">6</span>
+        <div>
+          <b id="comboTitle">Combined vibration</b>
+          <span id="comboText">—</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="recBox">
+      <h3 data-i18n="rec.title">Your reading</h3>
+      <div class="recText md" id="readingText"><span class="placeholder" data-i18n="rec.placeholder">Choose “Read my numbers” and the guide will interpret your chart for this category.</span></div>
+      <div class="recActions">
+        <button class="btn primary" id="readBtn" type="button" data-i18n="rec.read">Read my numbers</button>
+        <button class="btn ghost" id="chatBtn" type="button" data-i18n="rec.chat">Ask the guide →</button>
+        <button class="btn ghost" id="editBtn" type="button" data-i18n="rec.edit">Edit details</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAT -->
+  <section id="chatView" class="chatView" hidden data-i18n-attr="aria-label:chat.aria" aria-label="Conversation with the numerology guide">
+    <div class="chatBar">
+      <button class="miniBtn" id="homeBtn" type="button" data-i18n="chat.home">← Reading</button>
+      <div class="barMeta"><span class="tag" id="chatTag" data-i18n="chat.tag">Guide</span></div>
+      <button class="miniBtn" id="newBtn" type="button" data-i18n="chat.new">New</button>
+    </div>
+    <div class="thread" id="thread" role="log" aria-live="polite" data-i18n-attr="aria-label:chat.threadAria" aria-label="Messages"></div>
+    <div class="errBanner" id="errBanner" hidden>
+      <p id="errText"></p>
+      <button id="retryBtn" type="button" data-i18n="chat.retry">Try again</button>
+    </div>
+    <div class="composerWrap">
+      <form class="composer" id="composerForm">
+        <textarea id="chatInput" rows="1" maxlength="2000" data-i18n-attr="placeholder:chat.placeholder;aria-label:chat.inputAria" placeholder="Ask about your numbers, timing, or a specific area…" aria-label="Message the guide"></textarea>
+        <button class="sendBtn stop" id="stopBtn" type="button" data-i18n-attr="aria-label:chat.stopAria;title:chat.stopTitle" aria-label="Stop reply" title="Stop" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.8"/></svg>
+        </button>
+        <button class="sendBtn" id="sendBtn" type="submit" data-i18n-attr="aria-label:chat.sendAria;title:chat.sendTitle" aria-label="Send" title="Send" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5v-15M5.5 11 12 4.5 18.5 11"/></svg>
+        </button>
+      </form>
+      <p class="composerNote" data-i18n="composer.note">Numerology is symbolic and reflective — not a prediction of fact, nor medical or financial advice.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot" id="foot">
+  <div class="footIcons">
+    <button class="footIcon" id="footShare" type="button" data-i18n-attr="aria-label:foot.share;title:foot.share" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+    <button class="footIcon" id="contactBtn" data-contact-open type="button" data-i18n-attr="aria-label:foot.contact;title:foot.contact" aria-label="Contact" title="Contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></button>
+    <a class="footIcon" href="https://github.com/jctansg" target="_blank" rel="noopener" data-i18n-attr="aria-label:foot.gh;title:foot.gh" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.11-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+  </div>
+</footer>
+
+<!-- SETTINGS -->
+<div class="sheet" id="settingsSheet" hidden>
+  <div class="sheetBackdrop" data-close-settings></div>
+  <form class="sheetPanel" id="settingsForm" novalidate aria-labelledby="settingsTitle">
+    <div class="sheetHead">
+      <div>
+        <h2 id="settingsTitle" data-i18n="settings.title">AI settings</h2>
+        <p data-i18n="settings.sub">Any OpenAI-compatible chat completions API: OpenAI, OpenRouter, Groq, LM Studio, Ollama, vLLM…</p>
+      </div>
+      <button class="closeBtn" type="button" data-close-settings data-i18n-attr="aria-label:settings.closeAria" aria-label="Close settings">✕</button>
+    </div>
+    <div class="field" style="margin-top:0">
+      <label for="cfgName"><span data-i18n="settings.guideName">Guide name</span> <span data-i18n="settings.guideNote">shown in chat</span></label>
+      <input class="input" id="cfgName" type="text" autocomplete="off" spellcheck="false" maxlength="24" data-i18n-attr="placeholder:settings.guidePh" placeholder="Vela">
+      <p class="hintLine" data-i18n="settings.guideHint">Your guide answers as this name — never as an AI model, model id or company.</p>
+    </div>
+    <div class="field">
+      <label for="cfgUrl"><span data-i18n="settings.url">Base URL</span> <span data-i18n="settings.urlNote">https://…</span></label>
+      <input class="input" id="cfgUrl" type="url" autocomplete="off" spellcheck="false" placeholder="https://api.openai.com/v1">
+      <p class="hintLine"><span data-i18n="settings.resolved">Resolved endpoint:</span> <code id="cfgResolved">—</code></p>
+    </div>
+    <div class="field">
+      <label for="cfgKey"><span data-i18n="settings.key">API key</span> <span data-i18n="settings.keyNote">stored in this browser</span></label>
+      <div class="keyRow">
+        <input class="input" id="cfgKey" type="password" autocomplete="off" spellcheck="false" data-i18n-attr="placeholder:settings.keyPh" placeholder="sk-…">
+        <button class="btn ghost tiny" id="toggleKey" type="button" data-i18n="settings.show">Show</button>
+      </div>
+      <p class="hintLine" data-i18n="settings.keyHint">Leave blank for local servers that need no auth.</p>
+    </div>
+    <div class="field">
+      <label for="cfgModel"><span data-i18n="settings.model">Model</span> <span data-i18n="settings.modelNote">exact id</span></label>
+      <div class="keyRow">
+        <input class="input" id="cfgModel" type="text" autocomplete="off" spellcheck="false" data-i18n-attr="placeholder:settings.modelPh" placeholder="gpt-4o-mini">
+        <button class="btn ghost tiny" id="fetchModels" type="button" data-i18n="settings.list">List</button>
+      </div>
+      <div class="modelChips" id="modelChips" hidden></div>
+    </div>
+    <div class="field">
+      <label for="cfgTemp"><span data-i18n="settings.temp">Temperature</span> <span data-i18n="settings.tempNote">steadier ← → more creative</span></label>
+      <div class="keyRow" style="align-items:center">
+        <input id="cfgTemp" type="range" min="0" max="1.2" step="0.05" value="0.6" style="flex:1 1 auto;accent-color:var(--accent);height:24px">
+        <span id="cfgTempVal" style="font-family:var(--mono);font-size:11px;color:var(--ink-2);min-width:34px;text-align:right">0.60</span>
+      </div>
+    </div>
+    <div class="sheetFoot">
+      <button class="btn ghost" id="testConn" type="button" data-i18n="settings.test">Test connection</button>
+      <button class="btn primary" type="submit" data-i18n="settings.save">Save settings</button>
+      <div class="testResult" id="testResult"></div>
+    </div>
+    <p class="privacy" data-i18n-html="settings.privacy"><b>Privacy:</b> this page has no backend. Your API key, names and dates are kept in this browser's localStorage, and requests go only to the endpoint you enter. The endpoint must accept browser requests (CORS).</p>
+  </form>
+</div>
+
+<script type="module" src="app.js"></script>
+<script>
+  // Register the service worker so the app shell and fonts are cached
+  // and the page keeps working without an internet connection. AI calls
+  // still go straight to the user's own endpoint.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+</script>
+
+<!-- ============================ CONTACT ============================ -->
+<div class="sheet" id="contactSheet" hidden>
+  <div class="sheetBackdrop" data-close-contact></div>
+  <div class="sheetPanel contactPanel" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <div class="sheetHead">
+      <h2 id="contactTitle" data-i18n="contact.title">Contact</h2>
+      <button class="closeBtn" type="button" data-close-contact aria-label="Close" title="Close">✕</button>
+    </div>
+    <form id="contactForm" novalidate>
+      <label class="cField"><span data-i18n="contact.name">Name</span>
+        <input class="input" id="cfName" name="name" type="text" required maxlength="100" autocomplete="name">
+      </label>
+      <label class="cField"><span data-i18n="contact.email">Email</span>
+        <input class="input" id="cfEmail" name="email" type="email" required maxlength="200" autocomplete="email">
+      </label>
+      <label class="cField"><span data-i18n="contact.message">Message</span>
+        <textarea class="input" id="cfMessage" name="message" rows="5" required minlength="10" maxlength="5000"></textarea>
+      </label>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn primary cSend" id="cfSend" type="submit"><span data-i18n="contact.send">Send</span></button>
+      <p class="cStatus" id="contactStatus" role="status" hidden></p>
+    </form>
+  </div>
+</div>
+</body>
+</html>

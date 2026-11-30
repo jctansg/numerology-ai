@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <rect width="40" height="40" rx="11" fill="#4a3f8f"/>
+  <!-- 3x3 numerology chart: digits 1-9, centre 5 highlighted -->
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="7.6" font-weight="700" text-anchor="middle">
+    <text x="10.5" y="15" fill="#f4f0ff">1</text>
+    <text x="20"   y="15" fill="#f4f0ff">2</text>
+    <text x="29.5" y="15" fill="#f4f0ff">3</text>
+    <text x="10.5" y="21.5" fill="#f4f0ff">4</text>
+    <text x="20"   y="21.5" fill="#ffd98a" stroke="#e0b062" stroke-width=".4">5</text>
+    <text x="29.5" y="21.5" fill="#f4f0ff">6</text>
+    <text x="10.5" y="28" fill="#f4f0ff">7</text>
+    <text x="20"   y="28" fill="#f4f0ff">8</text>
+    <text x="29.5" y="28" fill="#f4f0ff">9</text>
+  </g>
+</svg>
