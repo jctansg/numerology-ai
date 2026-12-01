@@ -1,13 +1,16 @@
-// i18n.js — lightweight internationalization for Numerology AI.
-// Each language lives in its own HTML file (index.html = English, zh.html,
-// hi.html, es.html, fr.html, id.html). The active dictionary is chosen from
-// <html lang>; missing keys fall back to English so a partial translation
-// never shows a raw key.
-//
-// Two mechanisms:
-//   t('key', { vars })        — used by app.js for JS-generated strings
-//   data-i18n / data-i18n-html / data-i18n-attr="attr:key;attr2:key2"
-//                             — static markup translated by applyStaticI18n()
+/*
+ * i18n.js — lightweight internationalization for Numerology AI.
+ *
+ * Each language lives in its own HTML file (index.html = English, zh.html,
+ * hi.html, es.html, fr.html, id.html). The active dictionary is chosen from
+ * <html lang>; missing keys fall back to English so a partial translation
+ * never shows a raw key.
+ *
+ * Two mechanisms:
+ *   t('key', { vars })        — used by app.js for JS-generated strings
+ *   data-i18n / data-i18n-html / data-i18n-attr="attr:key;attr2:key2"
+ *                             — static markup translated by applyStaticI18n()
+ */
 
 const LANG = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
 
@@ -2764,7 +2767,12 @@ const STR = {
 
 const dict = STR[LANG] || STR.en;
 
-// Translate a key, substituting {name}-style placeholders from `vars`.
+/**
+ * Translate a dictionary key for the page's language.
+ * @param {string} key - dictionary key (e.g. 'nav.share')
+ * @param {object} [vars] - optional {name} placeholder substitutions
+ * @returns {string} translated string; falls back to English, then the key itself
+ */
 export function t(key, vars) {
   let s = dict[key] !== undefined ? dict[key] : STR.en[key];
   if (s === undefined) s = key;
@@ -2774,9 +2782,15 @@ export function t(key, vars) {
   return s;
 }
 
-// Walk the DOM once and translate every element carrying a data-i18n*
-// attribute. Safe to call on DOMContentLoaded or at module evaluation —
-// module scripts run after the document is parsed.
+/**
+ * Walk the DOM once and translate every element carrying a data-i18n*
+ * attribute. Safe to call at module evaluation — module scripts run
+ * after the document is parsed.
+ * Handles three attribute forms:
+ *   data-i18n      → textContent (plain text only)
+ *   data-i18n-html → innerHTML (values may contain markup)
+ *   data-i18n-attr → "attr:key;attr2:key2" pairs set via setAttribute
+ */
 export function applyStaticI18n() {
   document.querySelectorAll('[data-i18n]').forEach(el => {
     el.textContent = t(el.getAttribute('data-i18n'));
