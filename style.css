@@ -58,7 +58,7 @@ html[data-theme="dark"] .sigil{background:radial-gradient(circle at 32% 25%,#d9d
 .brandName{display:block;font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:.03em;line-height:1.08;white-space:nowrap}
 .stage{display:none;min-width:0}
 .connectBtn{min-height:36px;padding:8px 12px;font-size:12.5px;border-radius:9px}
-@media (min-width:1000px){.stage{display:flex;flex:1 1 auto;justify-content:center}}
+@media (min-width:920px){.stage{display:flex;flex:1 1 auto;justify-content:center}}
 .stageList{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:24px}
 .stageList li{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);white-space:nowrap;transition:color .2s ease}
 .stageList li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--line-2);flex:none;transition:background .2s ease,box-shadow .2s ease}
@@ -342,7 +342,7 @@ html[data-theme="dark"] .avatar{background:linear-gradient(155deg,#2a2650,#14122
 }
 .shareBtn:hover{color:var(--ink);border-color:var(--line-2);background:var(--card-2)}
 .shareBtn svg{width:16px;height:16px;flex:none}
-@media (max-width: 560px) {
+@media (max-width:700px){
   .lang-btn{height:36px;padding:0 26px 0 10px;font-size:11.5px;max-width:104px}
   .lang-btn .lang-full{display:none}
   .lang-btn .lang-code{display:inline}
@@ -355,7 +355,7 @@ html[data-theme="dark"] .avatar{background:linear-gradient(155deg,#2a2650,#14122
   .shareBtn{height:34px;padding:0 9px}
 }
 
-@media (max-width:560px){
+@media (max-width:700px){
   .connectBtn .connectIco{display:inline-block}
   .connectBtn .connectTxt{display:none}
   .connectBtn .connectShort{display:inline}
