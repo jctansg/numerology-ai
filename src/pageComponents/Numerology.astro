@@ -1,6 +1,6 @@
 ---
 import { translate } from '../lib/i18n.js';
-import { localeOf, localizedHref } from '../lib/locales.js';
+import { BASE, localeOf, localizedHref } from '../lib/locales.js';
 
 const { lang = 'en' } = Astro.props;
 const t = (key, vars) => translate(lang, key, vars);
@@ -10,7 +10,7 @@ const current = localeOf(lang);
 <header class="topbar">
   <div class="bar">
     <button class="brand" id="brandHome" type="button" title={t('brand.home')} data-i18n-attr="title:brand.home">
-      <span class="sigil" aria-hidden="true"><img class="sigilImg" src="icon.svg" alt="" width="44" height="44"></span>
+      <span class="sigil" aria-hidden="true"><img class="sigilImg" src={`${BASE}/icon.svg`} alt="" width="44" height="44"></span>
       <span>
         <span class="brandName">Numerology AI</span>
       </span>
